@@ -37,6 +37,42 @@
     .navlinks a:hover { color:var(--cyan); }
     .hero { padding:64px 0 76px; text-align:center; }
     .logo { width:min(760px, 100%); display:block; margin:0 auto 28px; border-radius:18px; filter:drop-shadow(0 12px 35px rgba(0,140,255,.18)); }
+
+    .brand-tagline {
+      margin: -12px auto 24px;
+      color: var(--white);
+      font-size: clamp(.95rem, 2vw, 1.15rem);
+      font-weight: 800;
+      letter-spacing: .025em;
+      text-align: center;
+    }
+
+    /* Controller pricing: high-contrast white text on dark panels at every viewport. */
+    #controller-pricing { color: #fff !important; }
+    #controller-pricing h2,
+    #controller-pricing h3,
+    #controller-pricing p,
+    #controller-pricing li,
+    #controller-pricing th,
+    #controller-pricing td,
+    #controller-pricing span,
+    #controller-pricing div:not([role="note"]) { color: #fff !important; }
+    #controller-pricing > div[role="note"] {
+      background: #12304a !important;
+      border-color: #2876a8 !important;
+      color: #fff !important;
+    }
+    #controller-pricing > div[role="note"] p { color: #fff !important; }
+    #controller-pricing > div[style*="display: flex"] > div {
+      background: #0e1b33 !important;
+      border-color: rgba(32,229,255,.35) !important;
+    }
+    #controller-pricing table { color: #fff !important; }
+    #controller-pricing table thead tr { background: #18304b !important; border-color: #52708d !important; }
+    #controller-pricing table tbody tr { border-color: rgba(255,255,255,.18) !important; }
+    #controller-pricing th, #controller-pricing td { color: #fff !important; }
+    #controller-pricing [style*="font-size: 28px"] { color: #fff !important; }
+
     .eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:.22em; font-size:.78rem; font-weight:800; }
     h1 { margin:12px auto 12px; font-size:clamp(2.2rem, 6vw, 4.4rem); line-height:1.03; letter-spacing:-.045em; max-width:900px; }
     h1 span { color:var(--cyan); text-shadow:0 0 24px rgba(32,229,255,.28); }
@@ -116,12 +152,13 @@
   <main id="top">
     <section class="hero wrap">
       <img class="logo" src="assets/fortines-repair-logo.png" alt="Fortine's Repair — If it's broken, we'll fix it!">
+      <p class="brand-tagline">Fortine's Repair: Electronics and Game Console Specialists</p>
       <div class="eyebrow">Family-owned • Serving Yuba-Sutter</div>
       <h1>Electronics giving you trouble? <span>We can help.</span></h1>
       <p class="lead">Fortine's Repair provides mail-in electronics repair and parts replacement for your gaming and everyday devices. Serving the Yuba-Sutter area, including Live Oak and Plumas Lake.</p>
       <div class="actions">
         <a class="btn primary" href="sms:+15303291573?body=Hi%20Fortine's%20Repair%2C%20I'd%20like%20to%20ask%20about%20a%20repair.">Text us about a repair</a>
-        <a class="btn secondary" href="mailto:leefortine86@gmail.com?subject=Fortine's%20Repair%20Inquiry">Email us</a>
+        <a class="btn secondary" href="mailto:Fortinesrepair@gmail.com?subject=Fortine's%20Repair%20Inquiry">Email us</a>
       </div>
       <p class="small">Text messaging only — calls are not accepted. Mail-in service only.</p>
     </section>
@@ -351,7 +388,7 @@
 
   <div>
     <h3>How can I contact Fortine's Repair?</h3>
-    <p>Email: <a href="mailto:leefortine86@gmail.com">leefortine86@gmail.com</a></p>
+    <p>Email: <a href="mailto:Fortinesrepair@gmail.com">Fortinesrepair@gmail.com</a></p>
     <p>Text: <a href="sms:5303291573">(530) 329-1573</a></p>
   </div>
 </section>
@@ -364,11 +401,11 @@
           <p>Have a device that needs attention? Send us a message with the device type, model, and what it's doing. We'll get back to you with next steps.</p>
           <div class="contact-lines">
             <a href="sms:+15303291573?body=Hi%20Fortine's%20Repair%2C%20I'd%20like%20to%20ask%20about%20a%20repair.">Text: (530) 329-1573</a>
-            <a href="mailto:leefortine86@gmail.com">leefortine86@gmail.com</a>
+            <a href="mailto:Fortinesrepair@gmail.com">Fortinesrepair@gmail.com</a>
           </div>
           <div class="actions">
             <a class="btn primary" href="sms:+15303291573?body=Hi%20Fortine's%20Repair%2C%20I'd%20like%20to%20ask%20about%20a%20repair.">Start a text</a>
-            <a class="btn secondary" href="mailto:leefortine86@gmail.com?subject=Fortine's%20Repair%20Inquiry">Send an email</a>
+            <a class="btn secondary" href="mailto:Fortinesrepair@gmail.com?subject=Fortine's%20Repair%20Inquiry">Send an email</a>
           </div>
           <p class="small">Messaging only at the number above. We do not accept phone calls.</p>
         </div>
@@ -396,7 +433,7 @@
         '',
         'I understand Fortine's Repair is mail-in only and I will wait for shipping instructions before sending my device.'
       ].join('\n');
-      window.location.href = `mailto:leefortine86@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:Fortinesrepair@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   </script>
 </body>
