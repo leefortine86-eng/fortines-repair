@@ -7,7 +7,7 @@ This document is the source of truth for future code changes, website content, c
 - Charge a **$25 diagnostic fee** when a diagnostic inspection is required.
 - If the customer approves the recommended repair, credit **100% of the $25 diagnostic fee** toward the total repair cost.
 - If the customer declines the repair, the diagnostic fee is retained for bench troubleshooting time, subject to applicable law and any customer-facing terms.
-- Show the diagnostic fee and its credit as separate, transparent line items in quotes and invoices. Never subtract the credit twice or apply it to shipping.
+- Show the diagnostic fee and its credit as separate, transparent line items in quotes and payment summaries. Never subtract the credit twice or apply it to shipping.
 
 ## 2. Two-Way Shipping
 
@@ -39,10 +39,10 @@ Customer communications must follow these four stages, in order:
 
 1. **Received / Checked In** — Confirm device arrival, date received, package condition, and items/accessories received. Explain the next step and provide a realistic estimated turnaround when known.
 2. **Quote / Diagnosis** — For diagnostic or custom-quote work, describe findings, required repair, itemized costs, the $25 diagnostic credit, and return shipping. Obtain the customer's approval before repair work begins. If declined, explain the diagnostic fee and arrange paid return shipping.
-3. **Repair Complete / Stripe Invoice** — Confirm work completed and testing performed. Send the Stripe invoice or secure Stripe checkout link for any remaining approved balance and return shipping. Clearly state that dispatch occurs after required payment clears.
+3. **Repair Complete / Direct Payment Link** — Confirm work completed and testing performed. Send the manually generated, one-time Stripe Payment Link or secure direct checkout link for the remaining approved balance and return shipping. Clearly state that dispatch occurs only after full payment is manually verified.
 4. **Shipped / Tracking** — Confirm carrier, tracking number, and direct tracking link. Advise that carrier scans may take up to 24 hours to appear and provide receiving/inspection guidance.
 
-- Use the customer's name, device model, actual findings, approved work, real invoice amount, and actual tracking information. Never invent these details.
+- Use the customer's name, device model, actual findings, approved work, actual amount due, and actual tracking information. Never invent these details.
 - Do not send a repair-complete notice that implies the device has shipped; shipping confirmation is the separate fourth stage.
 - Flat-rate repairs may not need a custom diagnosis quote, but the customer must still receive the relevant stage updates and payment/approval information.
 
@@ -54,12 +54,25 @@ Customer communications must follow these four stages, in order:
 - Never state or imply that the passage of 30 days automatically transfers ownership or gives the shop an unconditional right to sell, recycle, or dispose of a device.
 - Keep records of customer notices and communications. If legal requirements are uncertain, do not automate disposition; escalate for review.
 
-## 6. Payments — Stripe Only
+## 6. Payment & Billing Protocols
 
-- **Stripe is the required payment processor** for customer invoices and checkout links.
-- Use approved Stripe-hosted checkout/invoice flows; do not collect or store raw card numbers, security codes, or other payment credentials in website forms, email, repository files, or logs.
+### Payment & Billing Directive (STRICT)
+
+1. **NO INVOICING / NO AUTOMATED INVOICING:**
+   - Never issue, draft, send, or reference invoices or automated invoicing anywhere in code, email templates, workflow documentation, or customer communications.
+   - Invoicing is strictly prohibited across all shop operations.
+2. **Direct Payment Links Only:**
+   - All customer payments must be processed exclusively via direct, one-time **Stripe Payment Links** (or direct checkout links) generated manually.
+   - Stage 3 customer communications must explicitly use payment-link language (for example, “Direct Payment Link” or “Secure Checkout Link”) and must never use invoice language.
+3. **Pre-Dispatch Payment Verification:**
+   - No repair may be dispatched, shipped, or returned until full payment through the direct Stripe Payment Link has been manually verified.
+
+### Payment Handling Rules
+
+- **Stripe is the required payment processor** for customer payments. Use manually generated, one-time Stripe Payment Links or direct checkout links only.
+- Do not collect or store raw card numbers, security codes, or other payment credentials in website forms, email, repository files, or logs.
 - Display clear itemized amounts: repair price, diagnostic fee/credit where applicable, and return shipping.
-- Verify payment status through Stripe's trusted integration before marking an invoice paid or dispatching a device. A customer-provided screenshot or email alone is not payment verification.
+- Manually verify the payment status in Stripe before dispatch. A customer-provided screenshot or email alone is not payment verification.
 - Do not introduce PayPal, Square, cash-app links, or another processor into the standard payment flow without an explicit business-owner instruction.
 
 ## 7. Implementation and Consistency Requirements
