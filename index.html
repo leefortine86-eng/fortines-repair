@@ -47,32 +47,40 @@
       text-align: center;
     }
 
-    /* Controller pricing: high-contrast white text on dark panels at every viewport. */
-    #controller-pricing { color: #fff !important; }
-    #controller-pricing h2,
-    #controller-pricing h3,
-    #controller-pricing p,
-    #controller-pricing li,
-    #controller-pricing th,
-    #controller-pricing td,
-    #controller-pricing span,
-    #controller-pricing div:not([role="note"]) { color: #fff !important; }
-    #controller-pricing > div[role="note"] {
-      background: #12304a !important;
-      border-color: #2876a8 !important;
-      color: #fff !important;
+    /* Responsive controller pricing and policy panels */
+    #controller-pricing { color: #fff; }
+    #controller-pricing .pricing-intro { color: var(--muted); }
+    .shipping-banner {
+      margin: 0 auto 24px; padding: 16px 20px; max-width: 900px;
+      border: 1px solid rgba(32,229,255,.5); border-radius: 14px;
+      background: linear-gradient(110deg, rgba(8,123,255,.2), rgba(32,229,255,.08));
+      color: #fff; text-align: center; font-weight: 700;
     }
-    #controller-pricing > div[role="note"] p { color: #fff !important; }
-    #controller-pricing > div[style*="display: flex"] > div {
-      background: #0e1b33 !important;
-      border-color: rgba(32,229,255,.35) !important;
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .price-card {
+      min-width: 0; padding: 24px; border: 1px solid var(--line);
+      border-radius: 18px; background: linear-gradient(160deg, var(--panel2), var(--panel));
+      box-shadow: var(--glow); color: #fff;
     }
-    #controller-pricing table { color: #fff !important; }
-    #controller-pricing table thead tr { background: #18304b !important; border-color: #52708d !important; }
-    #controller-pricing table tbody tr { border-color: rgba(255,255,255,.18) !important; }
-    #controller-pricing th, #controller-pricing td { color: #fff !important; }
-    #controller-pricing [style*="font-size: 28px"] { color: #fff !important; }
-
+    .price-card.featured { border: 2px solid var(--blue); }
+    .price-card h3 { margin: 0 0 10px; color: #fff; font-size: 1.12rem; }
+    .price-card .price { margin: 8px 0 12px; color: var(--cyan); font-size: clamp(1.8rem, 4vw, 2.35rem); font-weight: 900; line-height: 1.15; }
+    .price-card p, .price-card li { color: #e1eaf7; }
+    .price-card ul { padding-left: 20px; margin-bottom: 0; }
+    .policy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+    .policy-card {
+      padding: 22px; border: 1px solid var(--line); border-radius: 16px;
+      background: rgba(11,20,39,.92); color: #fff;
+    }
+    .policy-card h3 { margin: 0 0 8px; color: #fff; }
+    .policy-card p, .policy-card li { color: #e1eaf7; }
+    .policy-card p:last-child { margin-bottom: 0; }
+    #controller-pricing .pricing-footnote { color: var(--muted); text-align: center; font-size: .88rem; margin: 18px auto 0; max-width: 820px; }
+    @media (max-width: 760px) {
+      .pricing-grid, .policy-grid { grid-template-columns: 1fr; }
+      .price-card, .policy-card { padding: 20px; }
+      .shipping-banner { padding: 14px 15px; font-size: .94rem; }
+    }
     .eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:.22em; font-size:.78rem; font-weight:800; }
     h1 { margin:12px auto 12px; font-size:clamp(2.2rem, 6vw, 4.4rem); line-height:1.03; letter-spacing:-.045em; max-width:900px; }
     h1 span { color:var(--cyan); text-shadow:0 0 24px rgba(32,229,255,.28); }
@@ -212,94 +220,51 @@
       </div>
     </section>
 
-    <!-- Fortine's Electronics Repair - Controller Repair Pricing Section -->
-    <section id="controller-pricing" style="font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; color: #333;">
-      <h2 style="text-align: center; color: #111; margin-bottom: 8px;">Controller Repair & Calibration Pricing</h2>
-      <p style="text-align: center; color: #666; margin-bottom: 18px;">Flat-rate pricing for PlayStation, Xbox, and Nintendo controllers. Tested & calibrated precision.</p>
-
-      <!-- Mail-in shipping note -->
-      <div role="note" style="max-width: 760px; margin: 0 auto 28px; padding: 12px 18px; background: #eef6ff; border: 1px solid #cfe2f7; border-radius: 10px; color: #28445f; text-align: center; font-size: 13px; line-height: 1.5;">
-        <p style="margin: 0;">Mail-in Note: Customers are responsible for shipping to and from our shop (approx. $5–$8 each way via USPS). Return shipping is calculated at checkout!</p>
+    <!-- Controller pricing and customer policies -->
+    <section id="controller-pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Controller services</div>
+          <h2>Controller Repair & Upgrade Pricing</h2>
+          <p class="pricing-intro">Straightforward rates for common analog stick repairs and TMR upgrades. The exact TMR price is confirmed for your controller before checkout.</p>
+        </div>
+        <div class="shipping-banner" role="note" aria-label="Two-way shipping policy">
+          Mail-in service: Customers are responsible for both inbound shipping to our shop and outbound return shipping. Return shipping costs are confirmed before payment and must be paid before dispatch.
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Single-Stick Repair</h3>
+            <div class="price">$30</div>
+            <p>Replacement of one worn or drifting analog stick module, followed by testing and calibration.</p>
+            <ul><li>One analog stick replaced</li><li>Post-repair input and calibration testing</li><li>Controller compatibility confirmed before service</li></ul>
+          </article>
+          <article class="price-card featured">
+            <h3>Dual-Stick Repair</h3>
+            <div class="price">$45</div>
+            <p>Replacement of both analog stick modules for controllers with wear or drift affecting both sticks.</p>
+            <ul><li>Both analog stick modules replaced</li><li>Post-repair input and calibration testing</li><li>Controller compatibility confirmed before service</li></ul>
+          </article>
+          <article class="price-card">
+            <h3>TMR Stick Upgrade</h3>
+            <div class="price">$55–$65</div>
+            <p>Upgrade pricing depends on the controller and requested configuration. We will confirm your exact price before checkout.</p>
+            <ul><li>Contactless magnetic TMR sensor upgrade</li><li>Calibration and functional testing</li><li>No work begins without your approval</li></ul>
+          </article>
+        </div>
+        <div class="policy-grid">
+          <article class="policy-card">
+            <h3>$25 Diagnostic Fee</h3>
+            <p>A $25 diagnostic fee applies when diagnostic inspection is required. If you approve the recommended repair, 100% of that fee is credited toward the repair total.</p>
+            <p>If you decline the repair, the diagnostic fee is retained for bench troubleshooting time, subject to applicable law and the customer-facing terms. The credit applies to repair costs only, not shipping.</p>
+          </article>
+          <article class="policy-card">
+            <h3>30-Day Unclaimed Device Policy</h3>
+            <p>Please respond to final repair-ready or diagnostic notices and arrange any outstanding payment, return shipping, or collection within 30 calendar days of the applicable final notice.</p>
+            <p>Any storage, disposal, recycling, sale, or other handling of an unclaimed device will occur only as permitted by applicable California law, including all required notices and procedures. Thirty days does not automatically transfer ownership of your device.</p>
+          </article>
+        </div>
+        <p class="pricing-footnote">For repairs outside these listed services, contact us for a custom quote. We will explain the price and obtain your approval before beginning additional work. Payments are processed through secure Stripe invoices or checkout; return dispatch occurs after required payment clears.</p>
       </div>
-
-      <!-- Pricing Cards Container -->
-      <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
-
-        <!-- Card 1: Diagnostic & Calibration -->
-        <div style="flex: 1; min-width: 250px; background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-          <h3 style="margin-top: 0; color: #222;">Diagnostic & Clean</h3>
-          <div style="font-size: 28px; font-weight: bold; color: #007bff; margin: 10px 0;">$15 - $20</div>
-          <p style="font-size: 14px; color: #555;">For minor centering issues or internal cleaning before full hardware replacements.</p>
-          <ul style="padding-left: 20px; font-size: 14px; line-height: 1.6; color: #444;">
-            <li>Full input & deadzone testing</li>
-            <li>Software/board calibration</li>
-            <li>Internal dust & contact cleaning</li>
-            <li><em>Fee credited toward full repair if needed</em></li>
-          </ul>
-        </div>
-
-        <!-- Card 2: Standard Drift Repair -->
-        <div style="flex: 1; min-width: 250px; background: #fff; border: 2px solid #007bff; border-radius: 8px; padding: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); position: relative;">
-          <span style="position: absolute; top: -12px; right: 15px; background: #007bff; color: #fff; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: bold;">POPULAR</span>
-          <h3 style="margin-top: 0; color: #222;">Standard OEM Stick Fix</h3>
-          <div style="font-size: 28px; font-weight: bold; color: #007bff; margin: 10px 0;">$30 <span style="font-size: 16px; color: #666; font-weight: normal;">(1 stick)</span> / $45 <span style="font-size: 16px; color: #666; font-weight: normal;">(both)</span></div>
-          <p style="font-size: 14px; color: #555;">Restores factory performance by desoldering and replacing worn analog stick modules.</p>
-          <ul style="padding-left: 20px; font-size: 14px; line-height: 1.6; color: #444;">
-            <li>OEM-quality module replacement</li>
-            <li>Full post-install calibration</li>
-            <li>PS4, PS5, Xbox One, Xbox Series</li>
-            <li>Complete internal clean & inspection</li>
-          </ul>
-        </div>
-
-        <!-- Card 3: Magnetic Upgrade (TMR / Hall Effect) -->
-        <div style="flex: 1; min-width: 250px; background: #f9f9f9; border: 1px solid #007bff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-          <h3 style="margin-top: 0; color: #222;">Anti-Drift Upgrade (TMR)</h3>
-          <div style="font-size: 28px; font-weight: bold; color: #007bff; margin: 10px 0;">$55 - $65 <span style="font-size: 16px; color: #666; font-weight: normal;">(both sticks)</span></div>
-          <p style="font-size: 14px; color: #555;">Permanent anti-drift upgrade using contact-free magnetic sensors that do not wear down.</p>
-          <ul style="padding-left: 20px; font-size: 14px; line-height: 1.6; color: #444;">
-            <li>Contactless magnetic technology</li>
-            <li>Zero physical contact wear</li>
-            <li>Includes center & deadzone calibration</li>
-            <li>Best long-term option for heavy gaming</li>
-          </ul>
-        </div>
-
-      </div>
-
-      <!-- Additional Services Table -->
-      <h3 style="margin-top: 40px; color: #222;">Other Controller & Console Services</h3>
-      <table style="width: 100%; border-collapse: collapse; margin-top: 10px; text-align: left; font-size: 14px;">
-        <thead>
-          <tr style="background: #f2f2f2; border-bottom: 2px solid #ccc;">
-            <th style="padding: 10px;">Service</th>
-            <th style="padding: 10px;">Details</th>
-            <th style="padding: 10px;">Price</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr style="border-bottom: 1px solid #eee;">
-            <td style="padding: 10px; font-weight: bold;">Switch Joy-Con Drift Repair</td>
-            <td style="padding: 10px;">Modular stick replacement & internal clean</td>
-            <td style="padding: 10px;">$15 (single) / $25 (pair)</td>
-          </tr>
-          <tr style="border-bottom: 1px solid #eee;">
-            <td style="padding: 10px; font-weight: bold;">Pro Controllers (DualSense Edge / Elite)</td>
-            <td style="padding: 10px;">Module swaps, paddle repairs, custom tuning</td>
-            <td style="padding: 10px;">$25 - $40 per stick / module</td>
-          </tr>
-          <tr style="border-bottom: 1px solid #eee;">
-            <td style="padding: 10px; font-weight: bold;">Buttons & Triggers Fix</td>
-            <td style="padding: 10px;">Spring replacement, membrane swap, cleaning</td>
-            <td style="padding: 10px;">$20 - $35</td>
-          </tr>
-          <tr style="border-bottom: 1px solid #eee;">
-            <td style="padding: 10px; font-weight: bold;">USB Charging Port Repair</td>
-            <td style="padding: 10px;">Port desoldering & replacement</td>
-            <td style="padding: 10px;">$40 - $50</td>
-          </tr>
-        </tbody>
-      </table>
     </section>
 
     <section id="mail-in">
