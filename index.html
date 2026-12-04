@@ -208,14 +208,15 @@
         </div>
         <form class="contact request-form" id="repairForm">
           <div class="form-grid">
-            <label>Your name<input name="name" autocomplete="name" required placeholder="Name"></label>
+            <label>Customer name<input name="name" autocomplete="name" required placeholder="Full name"></label>
             <label>Email address<input name="replyEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-            <label>Device type<select name="device" required><option value="">Choose a device</option><option>PS5</option><option>Xbox</option><option>TV</option><option>Laptop</option><option>Desktop computer</option><option>Phone</option><option>Other</option></select></label>
-            <label>Make and model<input name="model" required placeholder="Example: PlayStation 5 Slim"></label>
-            <label class="full">What's wrong with it?<textarea name="issue" rows="5" required placeholder="Describe the problem, symptoms, and any details that may help."></textarea></label>
+            <label>Phone number<input name="phone" type="tel" autocomplete="tel" required placeholder="(555) 555-5555"></label>
+            <label>Controller type<select name="controller" required><option value="">Choose your controller</option><option>PS4</option><option>PS5</option><option>Xbox</option><option>Switch</option></select></label>
+            <label class="full">Shipping address<input name="shippingAddress" autocomplete="street-address" required placeholder="Street, city, state, ZIP"></label>
+            <label class="full">Issue description<textarea name="issue" rows="5" required placeholder="Describe the drift, stick/button issue, symptoms, and any relevant details."></textarea></label>
           </div>
-          <button class="btn primary" type="submit">Prepare Repair Request Email</button>
-          <p class="small">This opens your email app; review and send the message to complete your request. Please do not mail your device until we reply with instructions. Mail-in only — no walk-ins or drop-offs.</p>
+          <button class="btn primary" type="submit">Prepare Controller Intake Email</button>
+          <p class="small">Submitting opens your email app with the intake details addressed to Fortinesrepair@gmail.com. Review and send the email to complete your request. Your device is not booked in until we reply with instructions. Do not ship your controller before receiving those instructions. Mail-in only.</p>
         </form>
       </div>
     </section>
@@ -385,19 +386,25 @@
     document.getElementById('year').textContent = new Date().getFullYear();
     document.getElementById('repairForm').addEventListener('submit', function(event) {
       event.preventDefault();
+      if (!this.reportValidity()) return;
       const data = new FormData(this);
-      const subject = `Repair request: ${data.get('device')} - ${data.get('model')}`;
+      const subject = `Controller intake: ${data.get('controller')} - ${data.get('name')}`;
       const body = [
-        `Name: ${data.get('name')}`,
-        `Reply email: ${data.get('replyEmail')}`,
-        `Device: ${data.get('device')}`,
-        `Make/model: ${data.get('model')}`,
+        'NEW CONTROLLER REPAIR INTAKE',
         '',
-        'Problem description:',
+        `Customer name: ${data.get('name')}`,
+        `Customer email: ${data.get('replyEmail')}`,
+        `Customer phone: ${data.get('phone')}`,
+        `Shipping address: ${data.get('shippingAddress')}`,
+        `Controller type: ${data.get('controller')}`,
+        '',
+        'Issue description:',
         data.get('issue'),
         '',
-        'I understand Fortine's Repair is mail-in only and I will wait for shipping instructions before sending my device.'
-      ].join('\n');
+        'Customer reminder: Please wait for Fortine\'s Repair to provide shipping instructions before mailing the controller.',
+        '',
+        'Shop contact: Fortinesrepair@gmail.com'
+      ].join('\\n');
       window.location.href = `mailto:Fortinesrepair@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   </script>
