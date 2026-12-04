@@ -434,7 +434,7 @@
       if (payload.name.length > 100 || payload.email.length > 254 ||
           payload.phone.length > 40 || payload.shippingAddress.length > 300 ||
           payload.device.length > 40 || payload.issue.length > 2000 ||
-          !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(payload.email)) {
+          !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
         status.textContent = 'Please check your information. One or more fields are invalid or too long.';
         return;
       }
