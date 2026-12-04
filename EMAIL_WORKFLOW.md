@@ -71,32 +71,31 @@ https://leefortine86-eng.github.io/fortines-repair/
 
 ## Stage 3 — Repair Complete / Direct Payment Link
 
-**Subject:** Fortine's Repair — [Controller Type] Repair Complete — Secure Payment Link
+**When to send:** After repairs are finished, tested, and calibrated, and before generating the return shipping label.
 
-Hello [Customer Name],
+**Action required:** Manually verify the customer's approval and generate a direct, one-time Stripe Payment Link (never an invoice) for the approved repair total, minus any applicable $25 diagnostic credit, plus return shipping. Do not ship the device or provide tracking until payment is manually confirmed in Stripe.
 
-The approved work on your [Controller Type] is complete.
+**Subject:** Repair Complete – Direct Payment Link for Your [Controller Type] (Fortine's Repair)
 
-**Work completed:** [Actual completed work]  
-**Testing performed:** [Actual functional/calibration tests and results]
+Hi [Customer Name],
 
-**Final itemized balance:**
-- Approved repair price: $[Repair Amount]
-- Diagnostic credit: -$[Credit Amount, if applicable; never more than $25]
-- Return shipping: $[Actual Return Shipping Amount]
-- Total due: $[Verified Total]
+Your [Controller Type] repair at Fortine's Repair is complete and has passed post-repair testing and calibration.
 
-Pay securely using this Stripe-hosted direct payment link or secure checkout link:  
-[INSERT REAL ONE-TIME STRIPE PAYMENT LINK OR SECURE CHECKOUT URL]
+**Summary:**
+- **Approved Work:** [Repair / Upgrade Description]
+- **Total Due:** $[Amount] (includes any applicable $25 diagnostic credit and return shipping)
 
-Please note: We will dispatch your controller only after the required payment has been verified as paid in Stripe. This message confirms repair completion, not shipment. We will send a separate shipping confirmation with tracking details after dispatch.
+**Complete Payment:**
 
-If your repair is ready but payment/collection remains outstanding, this notice also records the applicable final-notice date: [Final Notice Date]. The shop's stated response/payment/collection window is 30 calendar days from this applicable final notice. Any handling or disposition of an unclaimed device will be only as permitted by California law and required procedures; the 30-day period does not automatically transfer ownership.
+Use this direct payment link to pay your balance: [Direct Stripe Payment Link]
 
-For payment questions, contact **Fortinesrepair@gmail.com**.
+Once payment is confirmed manually in Stripe, we will prepare your return shipment and send your tracking details in Stage 4. We will not generate the return shipping label, dispatch the device, or provide tracking before payment is confirmed.
 
-Fortine's Repair  
-https://leefortine86-eng.github.io/fortines-repair/
+Per our shop policy, devices left unpaid or unclaimed for 30 calendar days after the applicable notice remain subject to California legal safeguards and our 30-day unclaimed-device policy. The 30-day period does not automatically transfer ownership; any handling or disposition will occur only as permitted by California law and required notices and procedures.
+
+Questions? Reply to this email or contact **Fortinesrepair@gmail.com**.
+
+– Fortine's Repair
 
 ## Stage 4 — Shipped / Tracking
 
