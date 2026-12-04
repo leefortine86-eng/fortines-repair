@@ -170,10 +170,10 @@
       <h1>Electronics giving you trouble? <span>We can help.</span></h1>
       <p class="lead">Fortine's Repair provides mail-in electronics repair and parts replacement for your gaming and everyday devices. Serving the Yuba-Sutter area, including Live Oak and Plumas Lake.</p>
       <div class="actions">
-        <a class="btn primary" href="sms:+15303291573?body=Hi%20Fortine's%20Repair%2C%20I'd%20like%20to%20ask%20about%20a%20repair.">Text us about a repair</a>
+        
         <a class="btn secondary" href="mailto:Fortinesrepair@gmail.com?subject=Fortine's%20Repair%20Inquiry">Email us</a>
       </div>
-      <p class="small">Text messaging only — calls are not accepted. Mail-in service only.</p>
+      <p class="small">Email is our standard contact method. We may contact you by phone or text when needed. Mail-in service only.</p>
     </section>
 
     <section id="about">
@@ -209,14 +209,14 @@
         <div class="section-head">
           <div class="eyebrow">Start here</div>
           <h2>Request a Repair</h2>
-          <p>Tell us about your controller and the problem. Submit your details to our repair intake log; we will contact you with shipping instructions.</p>
+          <p>Tell us about your device and the problem. Submit your details to our repair intake log; we will contact you by email with shipping instructions. Do not mail your device until you receive instructions.</p>
         </div>
         <form class="contact request-form" id="repairForm">
           <div class="form-grid">
             <label>Customer name<input name="name" autocomplete="name" required placeholder="Full name"></label>
             <label>Email address<input name="replyEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
             <label>Phone number<input name="phone" type="tel" autocomplete="tel" required placeholder="(555) 555-5555"></label>
-            <label>Controller type<select name="controller" required><option value="">Choose your controller</option><option>PS4</option><option>PS5</option><option>Xbox</option><option>Switch</option></select></label>
+            <label>Device type<select name="device" required><option value="">Choose your device</option><option>PS4</option><option>PS5</option><option>Xbox</option><option>Switch</option></select></label>
             <label class="full">Shipping address<input name="shippingAddress" autocomplete="street-address" required placeholder="Street, city, state, ZIP"></label>
             <label class="full">Issue description<textarea name="issue" rows="5" maxlength="2000" required placeholder="Describe the drift, stick/button issue, symptoms, and any relevant details."></textarea></label>
             <label class="full consent-label"><span><input type="checkbox" name="consent" required> I agree that Fortine's Repair may use the information I submit to respond to my repair request and provide repair-related communications. I have reviewed the <a href="policies.html" target="_blank" rel="noopener">shop policies</a>.</span></label>
@@ -351,7 +351,7 @@
 
   <div>
     <h3>How do I get started?</h3>
-    <p>Text or email us with your device type, model, and a description of the problem. We'll help you with the next steps.</p>
+    <p>Email us with your device type, model, and a description of the problem. Email is our standard contact method; we may call or text you if needed.</p>
   </div>
 
   <div>
@@ -362,7 +362,6 @@
   <div>
     <h3>How can I contact Fortine's Repair?</h3>
     <p>Email: <a href="mailto:Fortinesrepair@gmail.com">Fortinesrepair@gmail.com</a></p>
-    <p>Text: <a href="sms:5303291573">(530) 329-1573</a></p>
   </div>
 </section>
 
@@ -373,14 +372,12 @@
           <h2>Contact Fortine's Repair</h2>
           <p>Have a device that needs attention? Send us a message with the device type, model, and what it's doing. We'll get back to you with next steps.</p>
           <div class="contact-lines">
-            <a href="sms:+15303291573?body=Hi%20Fortine's%20Repair%2C%20I'd%20like%20to%20ask%20about%20a%20repair.">Text: (530) 329-1573</a>
             <a href="mailto:Fortinesrepair@gmail.com">Fortinesrepair@gmail.com</a>
           </div>
           <div class="actions">
-            <a class="btn primary" href="sms:+15303291573?body=Hi%20Fortine's%20Repair%2C%20I'd%20like%20to%20ask%20about%20a%20repair.">Start a text</a>
             <a class="btn secondary" href="mailto:Fortinesrepair@gmail.com?subject=Fortine's%20Repair%20Inquiry">Send an email</a>
           </div>
-          <p class="small">Messaging only at the number above. We do not accept phone calls.</p>
+          <p class="small">Email is our standard contact method. We may contact customers by phone or text when needed. Fortine's Repair is mail-in only.</p>
         </div>
       </div>
     </section>
@@ -417,7 +414,7 @@
         email: String(data.get('replyEmail') || '').trim(),
         phone: String(data.get('phone') || '').trim(),
         shippingAddress: String(data.get('shippingAddress') || '').trim(),
-        device: String(data.get('controller') || '').trim(),
+        device: String(data.get('device') || '').trim(),
         issue: String(data.get('issue') || '').trim(),
         consent: data.get('consent') === 'on',
         website: '',
