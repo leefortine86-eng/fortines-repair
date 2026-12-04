@@ -4,9 +4,9 @@ These are staff-operated templates for the required customer communication seque
 
 ## Handling rules
 
-- Send the four stages in order: Received / Checked In → Quote / Diagnosis → Repair Complete / Stripe Invoice → Shipped / Tracking.
+- Send the four stages in order: Received / Checked In → Quote / Diagnosis → Repair Complete / Direct Payment Link → Shipped / Tracking.
 - Never invent customer details, findings, approved work, totals, payment URLs, payment status, carrier, or tracking information.
-- Use an actual Stripe-hosted invoice or checkout URL. Do not create fake links or collect card numbers by email.
+- Use a real, manually generated, one-time Stripe Payment Link or secure direct checkout URL. Do not create fake links or collect card numbers by email.
 - For diagnostic work, show the $25 diagnostic fee and its 100% repair credit as separate line items. Apply the credit once to repair costs only, never to shipping. If declined, explain that the fee is retained for bench troubleshooting, subject to applicable law.
 - Customer pays inbound and outbound shipping. State the actual return-shipping amount before collecting it, and do not dispatch until required payment is verified as paid in Stripe.
 - Get customer approval before starting quoted/custom work or adding charges.
@@ -69,9 +69,9 @@ Questions: **Fortinesrepair@gmail.com**
 Fortine's Repair  
 https://leefortine86-eng.github.io/fortines-repair/
 
-## Stage 3 — Repair Complete / Stripe Invoice
+## Stage 3 — Repair Complete / Direct Payment Link
 
-**Subject:** Fortine's Repair — [Controller Type] Repair Complete — Stripe Invoice
+**Subject:** Fortine's Repair — [Controller Type] Repair Complete — Secure Payment Link
 
 Hello [Customer Name],
 
@@ -86,8 +86,8 @@ The approved work on your [Controller Type] is complete.
 - Return shipping: $[Actual Return Shipping Amount]
 - Total due: $[Verified Total]
 
-Pay securely using this Stripe-hosted invoice or checkout link:  
-[INSERT REAL STRIPE INVOICE/CHECKOUT URL]
+Pay securely using this Stripe-hosted direct payment link or secure checkout link:  
+[INSERT REAL ONE-TIME STRIPE PAYMENT LINK OR SECURE CHECKOUT URL]
 
 Please note: We will dispatch your controller only after the required payment has been verified as paid in Stripe. This message confirms repair completion, not shipment. We will send a separate shipping confirmation with tracking details after dispatch.
 
@@ -125,7 +125,7 @@ https://leefortine86-eng.github.io/fortines-repair/
 
 - [ ] Stage 1 sent with actual receipt date, package condition, and received-items list.
 - [ ] Stage 2 sent when diagnosis/custom quote is needed; findings and totals checked; customer approval recorded before work.
-- [ ] Stage 3 sent after repair/testing; Stripe invoice uses the approved amount and correct one-time diagnostic credit; return shipping is itemized.
+- [ ] Stage 3 sent after repair/testing; Direct Stripe Payment Link reflects the approved amount and correct one-time diagnostic credit; return shipping is itemized.
 - [ ] Stripe payment status independently verified before dispatch.
 - [ ] Stage 4 sent only after dispatch with real carrier and tracking details.
 - [ ] Final notice and customer communications retained for the 30-day policy record.
