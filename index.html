@@ -122,6 +122,11 @@
     .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus { outline:2px solid var(--cyan); outline-offset:2px; }
     .request-form button { cursor:pointer; font:inherit; }
     .request-form .small { margin-bottom:0; }
+    .consent-label { display:block !important; }
+    .consent-label span { display:flex; align-items:flex-start; gap:10px; font-weight:500; }
+    .consent-label input { width:auto; min-width:18px; margin-top:5px; accent-color:var(--cyan); }
+    .consent-label a { color:var(--cyan); text-decoration:underline; }
+    .website-trap { position:absolute !important; left:-10000px !important; width:1px !important; height:1px !important; overflow:hidden !important; }
     @media (max-width:640px) { .form-grid { grid-template-columns:1fr; } .form-grid .full { grid-column:auto; } .navlinks { flex-wrap:wrap; justify-content:flex-end; } }
     footer { padding:26px 0; border-top:1px solid var(--line); color:var(--muted); text-align:center; font-size:.88rem; }
     @media (max-width:900px) { .services { grid-template-columns:repeat(3,1fr); } }
@@ -204,7 +209,7 @@
         <div class="section-head">
           <div class="eyebrow">Start here</div>
           <h2>Request a Repair</h2>
-          <p>Tell us a little about your device and what's happening. Submitting this form opens an email addressed to Fortine's Repair with your details filled in.</p>
+          <p>Tell us about your controller and the problem. Submit your details to our repair intake log; we will contact you with shipping instructions.</p>
         </div>
         <form class="contact request-form" id="repairForm">
           <div class="form-grid">
@@ -213,10 +218,12 @@
             <label>Phone number<input name="phone" type="tel" autocomplete="tel" required placeholder="(555) 555-5555"></label>
             <label>Controller type<select name="controller" required><option value="">Choose your controller</option><option>PS4</option><option>PS5</option><option>Xbox</option><option>Switch</option></select></label>
             <label class="full">Shipping address<input name="shippingAddress" autocomplete="street-address" required placeholder="Street, city, state, ZIP"></label>
-            <label class="full">Issue description<textarea name="issue" rows="5" required placeholder="Describe the drift, stick/button issue, symptoms, and any relevant details."></textarea></label>
+            <label class="full">Issue description<textarea name="issue" rows="5" maxlength="2000" required placeholder="Describe the drift, stick/button issue, symptoms, and any relevant details."></textarea></label>
+            <label class="full consent-label"><span><input type="checkbox" name="consent" required> I agree that Fortine's Repair may use the information I submit to respond to my repair request and provide repair-related communications. I have reviewed the <a href="policies.html" target="_blank" rel="noopener">shop policies</a>.</span></label>
+            <label class="website-trap" aria-hidden="true">Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
           </div>
-          <button class="btn primary" type="submit">Prepare Controller Intake Email</button>
-          <p class="small">Submitting opens your email app with the intake details addressed to Fortinesrepair@gmail.com. Review and send the email to complete your request. Your device is not booked in until we reply with instructions. Do not ship your controller before receiving those instructions. Mail-in only.</p>
+          <button class="btn primary" type="submit">Submit Repair Request</button>
+          <p class="small" id="formStatus" role="status" aria-live="polite">Your repair request will be submitted to our intake spreadsheet. Your repair is not booked until we reply. Do not ship your controller before receiving instructions. Mail-in only.</p>
         </form>
       </div>
     </section>
@@ -264,7 +271,7 @@
             <p>Any storage, disposal, recycling, sale, or other handling of an unclaimed device will occur only as permitted by applicable California law, including all required notices and procedures. Thirty days does not automatically transfer ownership of your device.</p>
           </article>
         </div>
-        <p class="pricing-footnote">For repairs outside these listed services, contact us for a custom quote. We will explain the price and obtain your approval before beginning additional work. Payments are processed through secure Stripe invoices or checkout; return dispatch occurs after required payment clears.</p>
+        <p class="pricing-footnote">For repairs outside these listed services, contact us for a custom quote. We will explain the price and obtain your approval before beginning additional work. Payments are made through direct, one-time Stripe checkout links; return dispatch occurs only after full payment is manually verified.</p>
       </div>
     </section>
 
@@ -384,28 +391,71 @@
   </footer>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('repairForm').addEventListener('submit', function(event) {
+
+    const REPAIR_INTAKE_ENDPOINT = "https://script.google.com/macros/s/AKfycbyZYdfmwXfuZlLAJpAK8caCJOIwQpLtbjKPGKTxVnke7nly9P3ilWSuqJCs9aHl90Cp/exec";
+    // Public deterrent only: this value is visible to anyone inspecting this page.
+    // It is NOT a private credential or strong authentication.
+    const INTAKE_BODY_TOKEN = "FR_PUBLIC_INTAKE_2026_12_04_7f3c9a2e6b814d0f";
+
+    document.getElementById('repairForm').addEventListener('submit', async function(event) {
       event.preventDefault();
       if (!this.reportValidity()) return;
-      const data = new FormData(this);
-      const subject = `Controller intake: ${data.get('controller')} - ${data.get('name')}`;
-      const body = [
-        'NEW CONTROLLER REPAIR INTAKE',
-        '',
-        `Customer name: ${data.get('name')}`,
-        `Customer email: ${data.get('replyEmail')}`,
-        `Customer phone: ${data.get('phone')}`,
-        `Shipping address: ${data.get('shippingAddress')}`,
-        `Controller type: ${data.get('controller')}`,
-        '',
-        'Issue description:',
-        data.get('issue'),
-        '',
-        'Customer reminder: Please wait for Fortine\'s Repair to provide shipping instructions before mailing the controller.',
-        '',
-        'Shop contact: Fortinesrepair@gmail.com'
-      ].join('\\n');
-      window.location.href = `mailto:Fortinesrepair@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      const form = this;
+      const data = new FormData(form);
+      const status = document.getElementById('formStatus');
+      const submitButton = form.querySelector('button[type="submit"]');
+
+      if (String(data.get('website') || '').trim() !== '') {
+        status.textContent = 'Unable to submit this request. Please try again.';
+        return;
+      }
+
+      const payload = {
+        token: INTAKE_BODY_TOKEN,
+        name: String(data.get('name') || '').trim(),
+        email: String(data.get('replyEmail') || '').trim(),
+        phone: String(data.get('phone') || '').trim(),
+        shippingAddress: String(data.get('shippingAddress') || '').trim(),
+        device: String(data.get('controller') || '').trim(),
+        issue: String(data.get('issue') || '').trim(),
+        consent: data.get('consent') === 'on',
+        website: '',
+        clientSubmittedAt: new Date().toISOString()
+      };
+
+      if (!payload.consent || !payload.name || !payload.email ||
+          !payload.phone || !payload.shippingAddress ||
+          !payload.device || !payload.issue) {
+        status.textContent = 'Please complete every required field and agree to the consent statement.';
+        return;
+      }
+
+      if (payload.name.length > 100 || payload.email.length > 254 ||
+          payload.phone.length > 40 || payload.shippingAddress.length > 300 ||
+          payload.device.length > 40 || payload.issue.length > 2000 ||
+          !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(payload.email)) {
+        status.textContent = 'Please check your information. One or more fields are invalid or too long.';
+        return;
+      }
+
+      submitButton.disabled = true;
+      status.textContent = 'Submitting your repair request…';
+
+      try {
+        await fetch(REPAIR_INTAKE_ENDPOINT, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        status.textContent = 'Your submission request was sent. The browser cannot read the Apps Script response, so this page cannot confirm that the row was saved. If you do not hear from us, email Fortinesrepair@gmail.com.';
+        form.reset();
+      } catch (error) {
+        status.textContent = 'We could not send your request. Please try again or email Fortinesrepair@gmail.com.';
+      } finally {
+        submitButton.disabled = false;
+      }
     });
   </script>
 </body>
