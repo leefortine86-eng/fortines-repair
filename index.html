@@ -215,6 +215,7 @@
           <div class="form-grid">
             <label>Customer name<input name="name" autocomplete="name" required placeholder="Full name"></label>
             <label>Email address<input name="replyEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+            <label>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" required placeholder="Your phone number"><span class="small">Please provide a phone number for urgent contact if we cannot reach you via email.</span></label>
             <label>Device type<select name="device" required><option value="">Choose your device</option><option>PS4</option><option>PS5</option><option>Xbox</option><option>Switch</option><option>Phone/Tablet</option><option>Computer</option><option>TV</option></select></label>
             <label class="full">Shipping address<input name="shippingAddress" autocomplete="street-address" required placeholder="Street, city, state, ZIP"></label>
             <label class="full">Issue description<textarea name="issue" rows="5" maxlength="2000" required placeholder="Describe the problem with your device."></textarea></label>
@@ -411,6 +412,7 @@
         token: INTAKE_BODY_TOKEN,
         name: String(data.get('name') || '').trim(),
         email: String(data.get('replyEmail') || '').trim(),
+        phone: String(data.get('phone') || '').trim(),
         shippingAddress: String(data.get('shippingAddress') || '').trim(),
         device: String(data.get('device') || '').trim(),
         issue: String(data.get('issue') || '').trim(),
@@ -419,7 +421,7 @@
         clientSubmittedAt: new Date().toISOString()
       };
 
-      if (!payload.consent || !payload.name || !payload.email ||
+      if (!payload.consent || !payload.name || !payload.email || !payload.phone ||
           !payload.shippingAddress ||
           !payload.device || !payload.issue) {
         status.textContent = 'Please complete every required field and agree to the consent statement.';
@@ -427,7 +429,7 @@
       }
 
       if (payload.name.length > 100 || payload.email.length > 254 ||
-          payload.shippingAddress.length > 300 ||
+          payload.phone.length > 25 || payload.shippingAddress.length > 300 ||
           payload.device.length > 40 || payload.issue.length > 2000 ||
           !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
         status.textContent = 'Please check your information. One or more fields are invalid or too long.';
